@@ -9,11 +9,11 @@ import comtypes.client
 
 engine = pyttsx3.init('sapi5')
 voices = engine.getProperty('voices')
-# print(voices[1].id)
 engine.setProperty('voice', voices[0].id)
 
-def speak(audio):
-    engine.say(audio)
+def speak(text):
+    print(f"Jarvis: {text}")
+    engine.say(text)
     engine.runAndWait()
 
 def wishMe():
@@ -72,5 +72,5 @@ if __name__ == "__main__":
             webbrowser.open("stackoverflow.com")
 
         elif 'the time' in query:
-            strTime = datetime.datetime.now().strftime("%H:%M:%S")
+            strTime = datetime.datetime.now().strftime("%I:%M %p")
             speak(f"Sir, the time is {strTime}")
